@@ -1,0 +1,17 @@
+# Secrets / local environment overrides (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log

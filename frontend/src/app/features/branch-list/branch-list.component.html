@@ -1,0 +1,41 @@
+<section class="intro">
+  <h1>Book a branch appointment</h1>
+  <p class="muted">Choose a branch to see available time slots and reserve your visit.</p>
+</section>
+
+@if (loading()) {
+  <p class="muted">Loading branches&hellip;</p>
+} @else if (error()) {
+  <div class="alert error">{{ error() }}</div>
+  <button class="secondary" (click)="loadBranches()">Try again</button>
+} @else if (branches().length === 0) {
+  <p class="muted">No branches are available right now.</p>
+} @else {
+  <div class="branch-grid">
+    @for (branch of branches(); track branch.id) {
+      <article class="card branch-card">
+        <h2>{{ branch.name }}</h2>
+        <p class="muted">
+          {{ branch.addressLine }}, {{ branch.city }} {{ branch.postalCode }}
+        </p>
+        <dl class="branch-meta">
+          <div>
+            <dt>Hours</dt>
+            <dd>{{ branch.openingTime }} &ndash; {{ branch.closingTime }}</dd>
+          </div>
+          <div>
+            <dt>Slot length</dt>
+            <dd>{{ branch.slotDurationMinutes }} min</dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>{{ branch.phone }}</dd>
+          </div>
+        </dl>
+        <a class="book-link" [routerLink]="['/branches', branch.id, 'book']">
+          Choose a time &rarr;
+        </a>
+      </article>
+    }
+  </div>
+}

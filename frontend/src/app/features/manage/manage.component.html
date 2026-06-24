@@ -1,0 +1,62 @@
+<header class="manage-header">
+  <h1>Manage your appointment</h1>
+  <p class="muted">Enter your booking reference to view or cancel your appointment.</p>
+</header>
+
+<section class="card">
+  <form [formGroup]="lookupForm" (ngSubmit)="lookup()" class="lookup">
+    <div class="field">
+      <label for="reference">Booking reference</label>
+      <input id="reference" type="text" placeholder="ABS-XXXXXX" formControlName="reference" />
+      @if (lookupForm.controls.reference.touched && lookupForm.controls.reference.invalid) {
+        <span class="error">Please enter your booking reference.</span>
+      }
+    </div>
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Searching…' : 'Find booking' }}
+    </button>
+  </form>
+
+  @if (error()) {
+    <div class="alert error">{{ error() }}</div>
+  }
+  @if (notice()) {
+    <div class="alert success">{{ notice() }}</div>
+  }
+</section>
+
+@if (appointment(); as appt) {
+  <section class="card appointment">
+    <div class="row">
+      <h2>{{ appt.branchName }}</h2>
+      <span class="status status-{{ appt.status.toLowerCase() }}">{{ appt.status }}</span>
+    </div>
+
+    <dl class="summary">
+      <div>
+        <dt>Reference</dt>
+        <dd>{{ appt.reference }}</dd>
+      </div>
+      <div>
+        <dt>Date</dt>
+        <dd>{{ appt.date }}</dd>
+      </div>
+      <div>
+        <dt>Time</dt>
+        <dd>{{ appt.startTime }} &ndash; {{ appt.endTime }}</dd>
+      </div>
+      <div>
+        <dt>Name</dt>
+        <dd>{{ appt.customerName }}</dd>
+      </div>
+    </dl>
+
+    @if (appt.status !== 'CANCELLED') {
+      <button class="danger" (click)="cancel()" [disabled]="cancelling()">
+        {{ cancelling() ? 'Cancelling…' : 'Cancel appointment' }}
+      </button>
+    } @else {
+      <p class="muted">This appointment has been cancelled.</p>
+    }
+  </section>
+}

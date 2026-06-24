@@ -1,0 +1,51 @@
+@if (appointment(); as appt) {
+    <div class="card confirmation">
+        <div class="badge">&#10003;</div>
+        <h1>You're booked!</h1>
+        <p class="muted">
+            A confirmation has been sent to {{ appt.customerEmail }}.
+        </p>
+
+        <div class="reference">
+            <span class="muted">Booking reference</span>
+            <strong>{{ appt.reference }}</strong>
+        </div>
+
+        <dl class="summary">
+            <div>
+                <dt>Branch</dt>
+                <dd>{{ appt.branchName }}</dd>
+            </div>
+            <div>
+                <dt>Date</dt>
+                <dd>{{ appt.date }}</dd>
+            </div>
+            <div>
+                <dt>Time</dt>
+                <dd>{{ appt.startTime }} &ndash; {{ appt.endTime }}</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>{{ appt.status }}</dd>
+            </div>
+            <div>
+                <dt>Name</dt>
+                <dd>{{ appt.customerName }}</dd>
+            </div>
+            <div>
+                <dt>Phone</dt>
+                <dd>{{ appt.customerPhone }}</dd>
+            </div>
+        </dl>
+
+        <div class="actions">
+            <a routerLink="/">Book another appointment</a>
+            <a routerLink="/manage">Manage this booking</a>
+        </div>
+    </div>
+} @else if (loading()) {
+    <p class="muted">Loading your confirmation&hellip;</p>
+} @else {
+    <div class="alert error">{{ error() ?? "Appointment not found." }}</div>
+    <a routerLink="/">Back to branches</a>
+}

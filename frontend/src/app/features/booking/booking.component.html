@@ -1,0 +1,144 @@
+<a routerLink="/" class="back-link">&larr; All branches</a>
+
+@if (branch(); as b) {
+    <header class="booking-header">
+        <h1>{{ b.name }}</h1>
+        <p class="muted">
+            {{ b.addressLine }}, {{ b.city }} {{ b.postalCode }}
+        </p>
+    </header>
+
+    <div class="booking-layout">
+        <section class="card">
+            <h2>1. Pick a date &amp; time</h2>
+
+            <div class="field">
+                <label for="date">Date</label>
+                <input
+                    id="date"
+                    type="date"
+                    [min]="today"
+                    [value]="selectedDate()"
+                    (change)="onDateChange($any($event.target).value)"
+                />
+            </div>
+
+            @if (loadingSlots()) {
+                <p class="muted">Loading availability&hellip;</p>
+            } @else if (!hasAvailableSlots()) {
+                <p class="muted">
+                    No available slots for this date. Try another day.
+                </p>
+            } @else {
+                <div class="slot-grid">
+                    @for (
+                        slot of availability()?.slots ?? [];
+                        track slot.startTime
+                    ) {
+                        <button
+                            type="button"
+                            class="slot"
+                            [class.selected]="
+                                selectedSlot()?.startTime === slot.startTime
+                            "
+                            [disabled]="!slot.available"
+                            (click)="selectSlot(slot)"
+                        >
+                            {{ slot.startTime }}
+                        </button>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="card">
+            <h2>2. Your details</h2>
+
+            @if (selectedSlot(); as slot) {
+                <p class="selected-slot">
+                    Selected: <strong>{{ selectedDate() }}</strong> at
+                    <strong
+                        >{{ slot.startTime }} &ndash; {{ slot.endTime }}</strong
+                    >
+                </p>
+            } @else {
+                <p class="muted">Select an available time slot to continue.</p>
+            }
+
+            <form [formGroup]="form" (ngSubmit)="submit()">
+                <div class="field">
+                    <label for="customerName">Full name</label>
+                    <input
+                        id="customerName"
+                        type="text"
+                        formControlName="customerName"
+                    />
+                    @if (
+                        form.controls.customerName.touched &&
+                        form.controls.customerName.invalid
+                    ) {
+                        <span class="error">Please enter your name.</span>
+                    }
+                </div>
+
+                <div class="field">
+                    <label for="customerEmail">Email</label>
+                    <input
+                        id="customerEmail"
+                        type="email"
+                        formControlName="customerEmail"
+                    />
+                    @if (
+                        form.controls.customerEmail.touched &&
+                        form.controls.customerEmail.invalid
+                    ) {
+                        <span class="error"
+                            >Please enter a valid email address.</span
+                        >
+                    }
+                </div>
+
+                <div class="field">
+                    <label for="customerPhone">Phone</label>
+                    <input
+                        id="customerPhone"
+                        type="tel"
+                        formControlName="customerPhone"
+                    />
+                    @if (
+                        form.controls.customerPhone.touched &&
+                        form.controls.customerPhone.invalid
+                    ) {
+                        <span class="error"
+                            >Please enter a valid phone number.</span
+                        >
+                    }
+                </div>
+
+                <div class="field">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea
+                        id="notes"
+                        rows="3"
+                        formControlName="notes"
+                    ></textarea>
+                </div>
+
+                @if (error()) {
+                    <div class="alert error">{{ error() }}</div>
+                }
+
+                <button
+                    type="submit"
+                    [disabled]="submitting() || !selectedSlot()"
+                >
+                    {{ submitting() ? "Booking…" : "Confirm booking" }}
+                </button>
+            </form>
+        </section>
+    </div>
+} @else if (loadingBranch()) {
+    <p class="muted">Loading branch&hellip;</p>
+} @else {
+    <div class="alert error">{{ error() ?? "Branch not found." }}</div>
+}
