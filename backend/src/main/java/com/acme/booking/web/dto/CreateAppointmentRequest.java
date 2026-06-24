@@ -38,8 +38,8 @@ public record CreateAppointmentRequest(
         LocalDate date,
 
         @NotNull(message = "startTime is required")
-        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
-        LocalTime startTime,
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm[:ss]")
+                LocalTime startTime,
 
         @Size(max = 1000)
         String notes) {

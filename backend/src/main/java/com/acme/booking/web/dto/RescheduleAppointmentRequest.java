@@ -21,8 +21,8 @@ public record RescheduleAppointmentRequest(
         LocalDate date,
 
         @NotNull(message = "startTime is required")
-        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm")
-        LocalTime startTime,
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm[:ss]")
+                LocalTime startTime,
 
         @NotNull(message = "expectedVersion is required for optimistic locking")
         Long expectedVersion) {

@@ -26,6 +26,7 @@ existing booking using their reference.
 9. [Testing](#testing)
 10. [Configuration reference](#configuration-reference)
 11. [CI/CD](#cicd)
+12. [Architecture review](#architecture-review)
 
 ---
 
@@ -401,3 +402,12 @@ Frontend API base URL is set per build configuration in
 1. **Backend** — JDK 21, `./gradlew build` (compile + tests), uploads the test report.
 2. **Frontend** — Node 20, production build + headless unit tests.
 3. **Docker** — builds both container images to verify the Dockerfiles.
+
+---
+
+## Architecture review
+
+A full architecture, design, and implementation audit — including end-to-end
+verification results, requirements traceability, and an honest assessment of
+strengths and weaknesses with a prioritised backlog — is captured in
+[`docs/ARCHITECTURE_REVIEW.md`](docs/ARCHITECTURE_REVIEW.md).
